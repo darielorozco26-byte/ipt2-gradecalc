@@ -8,12 +8,12 @@ It computes a final grade (30% prelim, 30% midterm, 40% finals) and a PASSED/FAI
 
 ## Team
 
-Team description: We are Dariel Orozco and Michael Mollaneda, building the ipt2-gradecalc project for IT 316.
+Team description: We are Dariel and Michael, building the ipt2-gradecalc project for IT 316.
 
-| Role      | Name                  | GitHub username             |
-|-----------|-----------------------|-----------------------------|
-| Partner A | Dariel Orozco         | darielorozco26-bytes        |
-| Partner B | Michael Mollaneda     | mollanedamichael9-ops       |
+| Role      | Name                  | GitHub username        |
+|-----------|-----------------------|------------------------|
+| Partner A | Dariel Orozco         | darielorozco26-byte    |
+| Partner B | Michael Mollaneda     | mollanedamichael9-ops  |
 
 ## How to run the tests
 
