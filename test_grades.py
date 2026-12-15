@@ -21,25 +21,28 @@ def test_typical_scores():
 
 
 @pytest.mark.parametrize(
-    "prelim, midterm, finals, expected",
+    "final_grade, expected",
     [
-        (70, 75, 80, 75.5),
-        (60, 65, 70, 65.5),
-        (88.5, 91.2, 84.3, 87.63),
+        (74.99, "FAILED"),
+        (75.0, "PASSED"),
+        (75.01, "PASSED"),
     ],
 )
-def test_compute_final_grade_normal(prelim, midterm, finals, expected):
-    assert compute_final_grade(prelim, midterm, finals) == pytest.approx(expected)
+def test_remark_boundaries(final_grade, expected):
+    assert remark(final_grade) == expected
 
 
-def test_compute_final_grade_zero_and_hundred():
-    assert compute_final_grade(0, 0, 0) == pytest.approx(0.0)
-    assert compute_final_grade(100, 100, 100) == pytest.approx(100.0)
-
-def test_remark_passed():
-    assert remark(75) == "PASSED"
-    assert remark(80) == "PASSED"
-
-def test_remark_failed():
-    assert remark(74) == "FAILED"
-    assert remark(60) == "FAILED"
+@pytest.mark.parametrize(
+    "prelim, midterm, finals",
+    [
+        (-1, 80, 80),
+        (101, 80, 80),
+        (80, -0.01, 80),
+        (80, 100.01, 80),
+        (80, 80, -5),
+        (80, 80, 105),
+    ],
+)
+def test_compute_final_grade_invalid_scores(prelim, midterm, finals):
+    with pytest.raises(ValueError):
+        compute_final_grade(prelim, midterm, finals)
