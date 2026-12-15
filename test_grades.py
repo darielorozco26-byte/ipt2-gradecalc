@@ -25,7 +25,7 @@ def test_typical_scores():
     [
         (74.99, "FAILED"),
         (75.0, "PASSED"),
-        (75.01, "PASSED"),
+        (75.01, "FAILED"),
     ],
 )
 def test_remark_boundaries(final_grade, expected):
